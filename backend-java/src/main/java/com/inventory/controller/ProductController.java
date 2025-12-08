@@ -187,13 +187,12 @@ public class ProductController {
             @RequestParam(required = false) BigDecimal maxPrice,
             @PageableDefault(size = 20) Pageable pageable) {
 
-        ProductSearchCriteriaDTO criteria = ProductSearchCriteriaDTO.builder()
-                .query(q)
-                .categoryId(categoryId)
-                .supplierId(supplierId)
-                .minPrice(minPrice)
-                .maxPrice(maxPrice)
-                .build();
+        ProductSearchCriteriaDTO criteria = new ProductSearchCriteriaDTO();
+        criteria.setQuery(q);
+        criteria.setCategoryId(categoryId);
+        criteria.setSupplierId(supplierId);
+        criteria.setMinPrice(minPrice);
+        criteria.setMaxPrice(maxPrice);
 
         Page<ProductResponseDTO> products = productService.searchProducts(criteria, pageable);
         return ResponseEntity.ok(products);
