@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Inventory Management System - Comprehensive solution for managing products, inventory, suppliers, and purchase orders" />
+    <meta name="keywords" content="inventory, management, products, stock, warehouse, suppliers" />
+    <meta name="author" content="Inventory System" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+
+    <!-- Primary Meta Tags -->
+    <title>Inventory Management System</title>
+    <meta name="title" content="Inventory Management System" />
+    <meta name="description" content="Comprehensive inventory management solution for tracking products, stock levels, suppliers, and purchase orders across multiple locations." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://inventory-system.com/" />
+    <meta property="og:title" content="Inventory Management System" />
+    <meta property="og:description" content="Comprehensive inventory management solution for tracking products, stock levels, suppliers, and purchase orders across multiple locations." />
+    <meta property="og:image" content="/og-image.jpg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://inventory-system.com/" />
+    <meta property="twitter:title" content="Inventory Management System" />
+    <meta property="twitter:description" content="Comprehensive inventory management solution for tracking products, stock levels, suppliers, and purchase orders across multiple locations." />
+    <meta property="twitter:image" content="/twitter-image.jpg" />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#4f46e5" />
+    <meta name="msapplication-TileColor" content="#4f46e5" />
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Preconnect to external domains for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Font Loading -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Styles -->
+    <style>
+      /* Critical CSS for initial load */
+      html {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        line-height: 1.5;
+        font-weight: 400;
+        color-scheme: light;
+        color: rgba(17, 24, 39, 1);
+        background-color: rgba(249, 250, 251, 1);
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        display: flex;
+        min-width: 320px;
+        min-height: 100vh;
+      }
+
+      #app {
+        width: 100%;
+        min-height: 100vh;
+      }
+
+      /* Loading screen styles */
+      .loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(249, 250, 251, 1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+      }
+
+      .loading-logo {
+        width: 64px;
+        height: 64px;
+        background: rgba(79, 70, 229, 1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+      }
+
+      .loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid rgba(79, 70, 229, 0.1);
+        border-left: 4px solid rgba(79, 70, 229, 1);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 16px;
+      }
+
+      .loading-text {
+        color: rgba(55, 65, 81, 1);
+        font-size: 16px;
+        font-weight: 500;
+        text-align: center;
+      }
+
+      .loading-subtext {
+        color: rgba(107, 114, 128, 1);
+        font-size: 14px;
+        margin-top: 8px;
+        text-align: center;
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      /* Hide loading screen when app is loaded */
+      .app-loaded .loading-screen {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease-out;
+      }
+
+      /* Error screen styles */
+      .error-screen {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(249, 250, 251, 1);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .error-icon {
+        width: 64px;
+        height: 64px;
+        background: rgba(239, 68, 68, 1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+        color: white;
+        font-size: 24px;
+      }
+
+      .error-title {
+        font-size: 24px;
+        font-weight: 600;
+        color: rgba(17, 24, 39, 1);
+        margin-bottom: 8px;
+      }
+
+      .error-message {
+        color: rgba(107, 114, 128, 1);
+        font-size: 16px;
+        margin-bottom: 24px;
+        max-width: 400px;
+      }
+
+      .error-button {
+        background: rgba(79, 70, 229, 1);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      .error-button:hover {
+        background: rgba(67, 56, 202, 1);
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-f2c66a23.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-2aa7f2f1.js">
+    <link rel="stylesheet" href="/assets/index-d5b17617.css">
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loading-screen">
+      <div class="loading-logo">
+        <svg width="32" height="32" fill="white" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+        </svg>
+      </div>
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Inventory Management System</div>
+      <div class="loading-subtext">Loading your inventory dashboard...</div>
+    </div>
+
+    <!-- Error Screen -->
+    <div class="error-screen" id="error-screen">
+      <div class="error-icon">!</div>
+      <div class="error-title">Failed to Load Application</div>
+      <div class="error-message">
+        There was an error loading the inventory system. Please check your internet connection and try again.
+      </div>
+      <button class="error-button" onclick="window.location.reload()">
+        Reload Page
+      </button>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app"></div>
+
+    <!-- Scripts -->
+    
+
+    <!-- Error handling -->
+    <script>
+      // Global error handler
+      window.addEventListener('error', function(event) {
+        console.error('Global error:', event.error);
+        showErrorScreen();
+      });
+
+      // Unhandled promise rejection handler
+      window.addEventListener('unhandledrejection', function(event) {
+        console.error('Unhandled promise rejection:', event.reason);
+        showErrorScreen();
+      });
+
+      function showErrorScreen() {
+        const loadingScreen = document.getElementById('loading-screen');
+        const errorScreen = document.getElementById('error-screen');
+
+        if (loadingScreen) loadingScreen.style.display = 'none';
+        if (errorScreen) errorScreen.style.display = 'flex';
+      }
+
+      // Hide loading screen when Vue app is mounted
+      document.addEventListener('DOMContentLoaded', function() {
+        // Set a maximum loading time
+        setTimeout(function() {
+          const loadingScreen = document.getElementById('loading-screen');
+          if (loadingScreen && loadingScreen.style.display !== 'none') {
+            document.body.classList.add('app-loaded');
+          }
+        }, 10000); // 10 second timeout
+      });
+
+      // Check if JavaScript is disabled
+      document.documentElement.className = 'js-enabled';
+    </script>
+
+    <!-- Noscript fallback -->
+    <noscript>
+      <div style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #f9fafb;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+        font-family: Inter, system-ui, sans-serif;
+      ">
+        <div style="
+          width: 64px;
+          height: 64px;
+          background: #ef4444;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 24px;
+          color: white;
+          font-size: 24px;
+        ">!</div>
+        <h1 style="
+          font-size: 24px;
+          font-weight: 600;
+          color: #111827;
+          margin-bottom: 8px;
+        ">JavaScript Required</h1>
+        <p style="
+          color: #6b7280;
+          font-size: 16px;
+          margin-bottom: 24px;
+          max-width: 400px;
+        ">
+          The Inventory Management System requires JavaScript to function properly.
+          Please enable JavaScript in your browser settings and reload this page.
+        </p>
+        <button onclick="window.location.reload()" style="
+          background: #4f46e5;
+          color: white;
+          border: none;
+          padding: 12px 24px;
+          border-radius: 8px;
+          font-size: 14px;
+          font-weight: 500;
+          cursor: pointer;
+        ">Enable JavaScript & Reload</button>
+      </div>
+    </noscript>
+  </body>
+</html>

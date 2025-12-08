@@ -1,0 +1,2 @@
+import{_ as o}from"./index-f2c66a23.js";import{c as s,f as t,o as r}from"./vendor-2aa7f2f1.js";const n={},c={class:"container mx-auto px-4 py-8"};function a(i,e){return r(),s("div",c,[...e[0]||(e[0]=[t("h1",{class:"text-2xl font-bold mb-6"},"Suppliers",-1),t("div",{class:"bg-white shadow rounded-lg p-6 text-center text-gray-500"}," Supplier list coming soon. ",-1)])])}const d=o(n,[["render",a]]);export{d as default};
+//# sourceMappingURL=SupplierListView-f69b6f22.js.map

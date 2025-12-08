@@ -1,0 +1,2 @@
+import{_ as e}from"./index-f2c66a23.js";import{c as s,f as t,o as n}from"./vendor-2aa7f2f1.js";const c={},a={class:"container mx-auto px-4 py-8"};function r(i,o){return n(),s("div",a,[...o[0]||(o[0]=[t("h1",{class:"text-2xl font-bold mb-6"},"Locations",-1),t("div",{class:"bg-white shadow rounded-lg p-6 text-center text-gray-500"}," Location list coming soon. ",-1)])])}const f=e(c,[["render",r]]);export{f as default};
+//# sourceMappingURL=LocationListView-0198e11a.js.map

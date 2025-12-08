@@ -1,0 +1,2 @@
+import{_ as n}from"./index-f2c66a23.js";import{c as o,f as t,o as r}from"./vendor-2aa7f2f1.js";const s={},a={class:"container mx-auto px-4 py-8"};function c(m,e){return r(),o("div",a,[...e[0]||(e[0]=[t("h1",{class:"text-2xl font-bold mb-6"},"Inventory Management",-1),t("div",{class:"bg-white shadow rounded-lg p-6 text-center text-gray-500"}," Inventory management content coming soon. ",-1)])])}const l=n(s,[["render",c]]);export{l as default};
+//# sourceMappingURL=InventoryView-98990cab.js.map
